@@ -13,8 +13,8 @@ Website ini mengintegrasikan seluruh identitas profil akademik resmi dan mendemo
 ### 2. Informasi Profil Akademik Resmi
 Semua identitas akademik berikut wajib disajikan secara akurat tanpa modifikasi URL atau ID:
 - **Nama Lengkap & Gelar**: H. Denny Rakhmad Widi Ashari, S.AP, M.E.
-- **Afiliasi**: Dosen Universitas Nahdlatul Ulama Blitar (UNU Blitar)
-- **Bidang Keahlian**: Operations Management, Islamic Banking, dan Digital Banking
+- **Afiliasi**: klikada.com & Dosen Universitas Nahdlatul Ulama Blitar (UNU Blitar)
+- **Bidang Keahlian**: Operation Management, Service Excellence, Sharia Banking, Risk Management, Digital Banking
 - **Email Resmi**: masden@klikada.com
 - **Website Utama**: [https://masden.klikada.com](https://masden.klikada.com)
 

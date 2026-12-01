@@ -55,7 +55,7 @@ academic_profiles:
     full_title: "Open Researcher and Contributor ID"
     identifier: "0000-0003-2251-6393"
     url: "https://orcid.org/0000-0003-2251-6393"
-    badge_color: "#84cc16" # Lime Green
+    badge_color: "#4d7c0f" # Lime 700 (WCAG AA compliant contrast)
     tag: "Pengenal Global Unik"
     description: "Identitas digital permanen yang membedakan peneliti dalam ekosistem publikasi global."
     icon_type: "orcid"

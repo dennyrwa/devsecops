@@ -48,9 +48,7 @@ navigation:
     url: "#kontak"
 
 # ==============================================================================
-# SIMULASI KERENTANAN DEVSECOPS - TAHAP 1 (DEMO SECRET SCANNING)
-# Perhatian: Kunci API di bawah sengaja disematkan untuk diuji oleh Trivy Secret Scanner
+# STATUS DEVSECOPS - TAHAP 2 (PATCHED & HARDENED)
+# Tidak ada credential atau API key yang disimpan secara hardcoded di repositori.
 # ==============================================================================
-analytics_api_key: "AIzaSyDummyKeyForDevSecOpsDemo12345"
-analytics_provider: "google-analytics-demo"
-demo_stage: "stage-1-vulnerable"
+demo_stage: "stage-2-patched"

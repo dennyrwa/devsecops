@@ -1,46 +1,67 @@
 <section id="publikasi" class="section publications-section">
   <div class="container">
     <div class="section-header">
-      <div class="section-badge">Karya Tulis & Riset</div>
+      <div class="section-badge">Karya Tulis &amp; Riset</div>
       <h2 class="section-title">Katalog Publikasi Ilmiah</h2>
       <p class="section-description">
-        Daftar artikel jurnal, prosiding seminar, dan bab buku. Gunakan fitur pencarian interaktif di bawah untuk menyaring berdasarkan judul, topik, atau kata kunci.
+        Daftar artikel jurnal, prosiding seminar, dan bab buku. Gunakan fitur pencarian interaktif di bawah untuk menyaring berdasarkan judul, topik, kata kunci, atau tahun.
       </p>
     </div>
 
-    <!-- Search Controls -->
-    <div class="search-widget">
+    <!-- Semantic Search Landmark -->
+    <search aria-label="Pencarian Publikasi" class="search-widget">
       <div class="search-input-wrapper">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg aria-hidden="true" class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input 
-          type="text" 
-          id="publication-search-input" 
-          class="search-input" 
-          placeholder="Cari berdasarkan judul, topik (Operations, Islamic Banking, FinTech), atau tahun..." 
-          aria-label="Cari Publikasi"
+        <label for="publication-search-input" class="visually-hidden">
+          Cari publikasi berdasarkan judul, penulis, topik, atau tahun
+        </label>
+        <input
+          type="search"
+          id="publication-search-input"
+          class="search-input"
+          placeholder="Cari berdasarkan judul, topik (Operations, Islamic Banking, FinTech), atau tahun..."
         >
-        <button id="search-clear-btn" class="search-clear-btn" style="display: none;" aria-label="Bersihkan pencarian">
-          &times;
+        <button
+          type="button"
+          id="search-clear-btn"
+          class="search-clear-btn"
+          hidden
+          aria-label="Bersihkan pencarian"
+        >
+          <span aria-hidden="true">&times;</span>
         </button>
       </div>
 
-      <div class="filter-pills" id="category-filters">
-        <button class="filter-pill active" data-category="all">Semua Kategori</button>
-        <button class="filter-pill" data-category="Journal">Jurnal</button>
-        <button class="filter-pill" data-category="Book Chapter">Buku / Chapter</button>
-        <button class="filter-pill" data-category="Conference">Konferensi</button>
-      </div>
-    </div>
+      <div class="search-toolbar">
+        <div class="filter-pills" id="category-filters" role="group" aria-label="Filter kategori publikasi">
+          <button type="button" class="filter-pill active" data-category="all" aria-pressed="true">Semua Kategori</button>
+          <button type="button" class="filter-pill" data-category="Journal" aria-pressed="false">Jurnal</button>
+          <button type="button" class="filter-pill" data-category="Book Chapter" aria-pressed="false">Buku / Chapter</button>
+          <button type="button" class="filter-pill" data-category="Conference" aria-pressed="false">Konferensi</button>
+        </div>
 
-    <!-- Live Search Feedback & Results (Handled by search.js) -->
-    <div id="search-status-bar" class="search-status-bar"></div>
+        <div class="sort-control">
+          <label for="publication-sort" class="sort-label">Urutkan:</label>
+          <select id="publication-sort" class="sort-select">
+            <option value="year-desc">Terbaru</option>
+            <option value="year-asc">Terlama</option>
+            <option value="title-asc">Judul (A&ndash;Z)</option>
+          </select>
+        </div>
+      </div>
+    </search>
+
+    <!-- Live Search Feedback & Results (Handled safely by search.js) -->
+    <div id="search-status-bar" class="search-status-bar" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="clipboard-live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
     <div id="search-results-container" class="publications-list">
       <!-- Fallback Server-Side Rendered Publications List -->
       {% for pub in site.data.publications %}
-      <article class="publication-card" data-category="{{ pub.category }}" data-year="{{ pub.year }}">
+      <article class="publication-card" data-pub-id="{{ pub.id }}" data-category="{{ pub.category }}" data-year="{{ pub.year }}">
         <div class="pub-header">
           <span class="pub-category-badge pub-cat-{{ pub.category | slugify }}">{{ pub.category }}</span>
           <span class="pub-year">{{ pub.year }}</span>
@@ -53,16 +74,64 @@
         <p class="pub-abstract">{{ pub.abstract }}</p>
         <div class="pub-keywords">
           {% for kw in pub.keywords %}
-          <span class="keyword-tag">{{ kw }}</span>
+          <button type="button" class="keyword-tag" data-keyword="{{ kw }}" aria-label="Saring dengan kata kunci {{ kw }}">{{ kw }}</button>
           {% endfor %}
         </div>
         <div class="pub-actions">
+          {% if pub.doi %}
+          <button type="button" class="btn-action-chip btn-copy-doi" data-doi="{{ pub.doi }}">Salin DOI</button>
+          {% endif %}
+          <button type="button" class="btn-action-chip btn-cite-bibtex" data-pub-id="{{ pub.id }}">Sitasi BibTeX</button>
           <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer" class="btn-link">
-            Buka Sumber Publikasi &rarr;
+            Buka Sumber Publikasi <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </article>
       {% endfor %}
     </div>
+
+    <!-- Safe DOM Template for Client-Side Search Rendering (Zero innerHTML) -->
+    <template id="publication-card-template">
+      <article class="publication-card">
+        <div class="pub-header">
+          <span class="pub-category-badge"></span>
+          <span class="pub-year"></span>
+        </div>
+        <h3 class="pub-title">
+          <a target="_blank" rel="noopener noreferrer"></a>
+        </h3>
+        <p class="pub-authors"><strong>Penulis:</strong> <span class="pub-authors-text"></span></p>
+        <p class="pub-venue"><em class="pub-venue-text"></em><span class="pub-doi-wrap" hidden> &bull; DOI: <code class="pub-doi-code"></code></span></p>
+        <p class="pub-abstract"></p>
+        <div class="pub-keywords"></div>
+        <div class="pub-actions">
+          <button type="button" class="btn-action-chip btn-copy-doi" hidden>Salin DOI</button>
+          <button type="button" class="btn-action-chip btn-cite-bibtex">Sitasi BibTeX</button>
+          <a target="_blank" rel="noopener noreferrer" class="btn-link">
+            Buka Sumber Publikasi <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </article>
+    </template>
+
+    <!-- Native Modal Dialog for BibTeX Citation -->
+    <dialog id="citation-dialog" class="citation-dialog" closedby="any" aria-labelledby="citation-dialog-title">
+      <div class="citation-dialog-header">
+        <h1 id="citation-dialog-title" class="citation-dialog-title">Sitasi Akademik (BibTeX)</h1>
+        <form method="dialog">
+          <button type="submit" class="citation-dialog-close" aria-label="Tutup dialog sitasi">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </form>
+      </div>
+      <p id="citation-dialog-subtitle" class="citation-dialog-subtitle"></p>
+      <pre class="citation-pre" role="region" aria-labelledby="citation-dialog-title" tabindex="0"><code id="citation-bibtex-code"></code></pre>
+      <div class="citation-dialog-footer">
+        <button type="button" id="copy-bibtex-btn" class="btn btn-primary btn-sm">Salin BibTeX</button>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary btn-sm">Tutup</button>
+        </form>
+      </div>
+    </dialog>
   </div>
 </section>

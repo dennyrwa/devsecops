@@ -22,6 +22,10 @@ kramdown:
   input: GFM
   hard_wrap: false
 
+# Berkas dan Direktori yang Disertakan Secara Eksplisit
+include:
+  - .well-known
+
 # Berkas dan Direktori yang Dikecualikan dari Build Publikasi
 exclude:
   - .github

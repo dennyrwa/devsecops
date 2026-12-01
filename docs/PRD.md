@@ -21,10 +21,10 @@ Semua identitas akademik berikut wajib disajikan secara akurat tanpa modifikasi 
 #### Indeksasi & Identitas Akademik Terverifikasi:
 1. **SINTA (Science and Technology Index)**:
    - ID: `6802917`
-   - Profil URL: [https://sinta.kemdikbud.go.id/authors/profile/6802917#!](https://sinta.kemdikbud.go.id/authors/profile/6802917#!)
+   - Profil URL: [https://sinta.kemdiktisaintek.go.id/authors/profile/6802917#!](https://sinta.kemdiktisaintek.go.id/authors/profile/6802917#!)
 2. **Garuda (Garba Rujukan Digital)**:
    - ID: `647389`
-   - Profil URL: [https://garuda.kemdikbud.go.id/author/view/6473096#!](https://garuda.kemdikbud.go.id/author/view/6473096#!)
+   - Profil URL: [https://garuda.kemdiktisaintek.go.id/author/view/6473096#!](https://garuda.kemdiktisaintek.go.id/author/view/6473096#!)
 3. **Google Scholar**:
    - Profil URL: [https://scholar.google.com/citations?user=36C13s4AAAAJ&hl=id](https://scholar.google.com/citations?user=36C13s4AAAAJ&hl=id)
 4. **ORCID (Open Researcher and Contributor ID)**:

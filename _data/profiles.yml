@@ -22,19 +22,19 @@ author:
 academic_profiles:
   - id: "sinta"
     name: "SINTA"
-    full_title: "Science and Technology Index (Kemdikbud)"
+    full_title: "Science and Technology Index (Kemdiktisaintek)"
     identifier: "6802917"
-    url: "https://sinta.kemdikbud.go.id/authors/profile/6802917#!"
+    url: "https://sinta.kemdiktisaintek.go.id/authors/profile/6802917#!"
     badge_color: "#059669" # Emerald
     tag: "Akreditasi Nasional"
-    description: "Database indeksasi publikasi ilmiah nasional terverifikasi Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi."
+    description: "Database indeksasi publikasi ilmiah nasional terverifikasi Kementerian Pendidikan Tinggi, Sains, dan Teknologi."
     icon_type: "sinta"
 
   - id: "garuda"
     name: "Garuda"
-    full_title: "Garba Rujukan Digital (Kemdikbud)"
+    full_title: "Garba Rujukan Digital (Kemdiktisaintek)"
     identifier: "647389"
-    url: "https://garuda.kemdikbud.go.id/author/view/6473096#!"
+    url: "https://garuda.kemdiktisaintek.go.id/author/view/6473096#!"
     badge_color: "#dc2626" # Red
     tag: "Portal Rujukan"
     description: "Gerbang penelusuran referensi ilmiah, jurnal, dan prosiding nasional di Indonesia."

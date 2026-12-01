@@ -602,4 +602,21 @@ document.addEventListener('DOMContentLoaded', () => {
       copyTextToClipboard(bibtex, copyBibtexBtn, 'Sitasi BibTeX');
     });
   }
+
+  // 3. Register Service Worker after page load
+  if ('serviceWorker' in navigator) {
+    const registerSw = () => {
+      navigator.serviceWorker
+        .register(`${basePath}/sw.js`, { scope: `${basePath}/` })
+        .catch(() => {
+          // Ignore registration errors in unsupported/restricted contexts
+        });
+    };
+
+    if (document.readyState === 'complete') {
+      registerSw();
+    } else {
+      window.addEventListener('load', registerSw, { once: true });
+    }
+  }
 });
